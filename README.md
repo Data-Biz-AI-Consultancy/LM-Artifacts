@@ -1,8 +1,26 @@
 # LM-Artifacts
 
+![LM Artifacts logo](src/web/public/logo.png)
+
 Self-hosted Drive for AI-generated HTML artifacts. People browse, preview, share, and extend files in the browser. Agents publish over REST or MCP.
 
+LM Artifacts is an agent-agnostic home for artifacts: any model or harness can publish a page, and people can keep, share, or download it without depending on one vendor.
+
 The backend serves `/api/v1`, Streamable HTTP MCP at `/mcp`, SQLite, artifact storage, and sandboxed content hosting. The Drive UI is a separate frontend.
+
+## Features
+
+- Accounts, folders, search, and a Drive UI for browsing artifacts
+- Agent-agnostic publishing over REST and Streamable HTTP MCP
+- Sandboxed hosting and in-browser preview for untrusted HTML
+- Artifact versions, sharing, and ownership transfer
+- Share by unguessable link or invited user, with viewer and editor roles
+- Inactivity retention, default 7 days, configurable per artifact
+- Download artifacts as HTML or Markdown
+- API tokens for Cursor, Claude, Hermes, and other agents
+- Hermes plugin for Desktop gallery plus Mobile via the shared gateway MCP connection
+- Docker Compose with separate frontend and backend containers
+- MIT licensed
 
 ## Run with Docker Compose
 
@@ -125,6 +143,8 @@ Auth, folders, artifacts, versions, shares, link visibility, transfer, extend, a
 - `POST /api/v1/artifacts/:id/link` enables unguessable link visibility and returns `{ shareToken, url }`.
 - `GET /s/:shareToken` is the hosted viewer on the frontend origin. The backend still returns a small HTML fallback page that iframes sandboxed content when the UI is not in front of it.
 - `GET /s/:shareToken/raw` returns the current HTML bytes.
+- `GET /api/v1/artifacts/:id/markdown` downloads the current artifact as Markdown.
+- `GET /api/v1/public/shares/:shareToken/markdown` downloads a shared artifact as Markdown.
 - Private artifacts require the owner or an invitee.
 
 ## Retention

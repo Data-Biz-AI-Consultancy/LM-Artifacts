@@ -33,7 +33,7 @@ export function AppLayout({ title, search, onSearch, children }: Props) {
     <div className="app-shell">
       <aside className={`sidebar${open ? ' open' : ''}`}>
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <img className="brand-mark" src="/logo.svg" alt="" />
           LM Artifacts
         </div>
         <nav className="nav">

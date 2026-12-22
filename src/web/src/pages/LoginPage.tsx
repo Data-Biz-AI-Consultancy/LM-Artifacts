@@ -33,6 +33,10 @@ export function LoginPage() {
     <div className="auth-page">
       <form className="auth-card stack" onSubmit={onSubmit}>
         <div>
+          <div className="auth-brand">
+            <img src="/logo.svg" alt="" />
+            LM Artifacts
+          </div>
           <h1>Sign in</h1>
           <p>Open your artifacts.</p>
         </div>

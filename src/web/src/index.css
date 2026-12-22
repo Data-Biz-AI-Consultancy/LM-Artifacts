@@ -84,7 +84,21 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #1a73e8, #7baaf7);
+  display: block;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-weight: 650;
+}
+
+.auth-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
 }
 
 .nav {
@@ -497,8 +511,40 @@ button {
 
 .public-bar h1 {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
   font-size: 15px;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.public-bar > .inline:first-child {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.public-bar .brand-mark {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .public-bar {
+    flex-wrap: wrap;
+  }
+
+  .public-bar > .inline:last-child span {
+    display: none;
+  }
+}
+
+.public-bar .btn {
+  background: #242833;
+  color: #f4f6fb;
+  border-color: #3a4150;
 }
 
 .public-frame {
