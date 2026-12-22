@@ -1,0 +1,3 @@
+name: lm-artifacts
+version: 0.1.0
+description: Publish hosted HTML pages, dashboards, and reports to a self-hosted LM-Artifacts Drive.

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+.DS_Store
+coverage/
+*.log
+.turbo/
+.vite/
+src/web/dist/
+src/server/dist/
+src/shared/dist/
