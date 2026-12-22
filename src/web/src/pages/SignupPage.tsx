@@ -32,6 +32,10 @@ export function SignupPage() {
     <div className="auth-page">
       <form className="auth-card stack" onSubmit={onSubmit}>
         <div>
+          <div className="auth-brand">
+            <img src="/logo.svg" alt="" />
+            LM Artifacts
+          </div>
           <h1>Create account</h1>
           <p>Save and share HTML artifacts.</p>
         </div>

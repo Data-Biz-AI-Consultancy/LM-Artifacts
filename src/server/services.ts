@@ -1,6 +1,7 @@
 import {
   computeExpiresAt,
   daysRemaining,
+  htmlToMarkdown,
   type ArtifactDetail,
   type ArtifactListScope,
   type ArtifactRole,
@@ -426,6 +427,20 @@ export async function getArtifactHtml(user: User, id: string): Promise<string> {
   requireRole(user, artifact, ['owner', 'editor', 'viewer'])
   artifact = touchActivity(artifact)
   return (await currentHtml(artifact)) ?? ''
+}
+
+export async function getArtifactMarkdown(user: User, id: string): Promise<{ title: string; markdown: string }> {
+  let artifact = getArtifactRow(id)
+  requireRole(user, artifact, ['owner', 'editor', 'viewer'])
+  artifact = touchActivity(artifact)
+  return { title: artifact.title, markdown: htmlToMarkdown((await currentHtml(artifact)) ?? '') }
+}
+
+export async function publicShareMarkdown(shareToken: string): Promise<{ title: string; markdown: string }> {
+  let artifact = artifactByShareToken(shareToken)
+  if (!artifact) throw notFound('Share link not found')
+  artifact = touchActivity(artifact)
+  return { title: artifact.title, markdown: htmlToMarkdown((await currentHtml(artifact)) ?? '') }
 }
 
 export function listArtifactVersions(user: User, id: string): ArtifactVersion[] {

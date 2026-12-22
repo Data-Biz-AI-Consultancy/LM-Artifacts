@@ -88,6 +88,25 @@ async function main() {
     assert(csp.includes('sandbox'), `missing sandbox CSP: ${csp}`)
     assert(content.headers.get('x-content-type-options') === 'nosniff', 'missing nosniff')
 
+    const markdownRes = await fetch(`${origin}/api/v1/artifacts/${artifact.id}/markdown`, {
+      headers: { Cookie: cookie },
+    })
+    const markdown = await markdownRes.text()
+    assert(markdownRes.ok, `markdown download failed: ${markdownRes.status} ${markdown}`)
+    assert(markdown.includes('# Hello') || markdown.includes('Hello'), `markdown mismatch: ${markdown}`)
+    assert((markdownRes.headers.get('content-type') || '').includes('text/markdown'), 'markdown content-type missing')
+
+    const linkRes = await fetch(`${origin}/api/v1/artifacts/${artifact.id}/link`, {
+      method: 'POST',
+      headers: { Cookie: cookie },
+    })
+    const linkBody = await linkRes.json()
+    assert(linkRes.ok && linkBody.shareToken, `share link failed: ${JSON.stringify(linkBody)}`)
+    const publicMarkdownRes = await fetch(`${origin}/api/v1/public/shares/${linkBody.shareToken}/markdown`)
+    const publicMarkdown = await publicMarkdownRes.text()
+    assert(publicMarkdownRes.ok, `public markdown failed: ${publicMarkdownRes.status} ${publicMarkdown}`)
+    assert(publicMarkdown.includes('# Hello') || publicMarkdown.includes('Hello'), `public markdown mismatch: ${publicMarkdown}`)
+
     const tokenRes = await fetch(`${origin}/api/v1/tokens`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Cookie: cookie },

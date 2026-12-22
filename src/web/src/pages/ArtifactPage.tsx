@@ -113,6 +113,26 @@ export function ArtifactPage() {
     }
   }
 
+  async function downloadMarkdown() {
+    if (!artifact) return
+    setBusy(true)
+    setError(null)
+    try {
+      const markdown = await artifactsApi.getMarkdown(artifact.id)
+      const blob = new Blob([markdown], { type: 'text/markdown' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${artifact.title || 'artifact'}.md`
+      link.click()
+      URL.revokeObjectURL(url)
+    } catch (err) {
+      setError(errorMessage(err, 'Could not download Markdown.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function copyLink() {
     if (!artifact) return
     setBusy(true)
@@ -181,6 +201,9 @@ export function ArtifactPage() {
               <div className="inline">
                 <button type="button" className="btn" onClick={() => void downloadHtml()} disabled={busy}>
                   Download HTML
+                </button>
+                <button type="button" className="btn" onClick={() => void downloadMarkdown()} disabled={busy}>
+                  Download Markdown
                 </button>
                 {owner ? (
                   <button

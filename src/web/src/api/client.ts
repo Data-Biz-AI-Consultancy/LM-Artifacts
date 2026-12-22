@@ -230,6 +230,7 @@ export const artifactsApi = {
       }),
     ),
   remove: (id: string) => api<void>(`/api/v1/artifacts/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  getMarkdown: (id: string) => apiText(`/api/v1/artifacts/${encodeURIComponent(id)}/markdown`),
   getContent: async (id: string) => {
     const text = await apiText(`/api/v1/artifacts/${encodeURIComponent(id)}/content`)
     try {
@@ -283,6 +284,10 @@ export const artifactsApi = {
     api<CreateLinkResponse>(`/api/v1/artifacts/${encodeURIComponent(id)}/link`, { method: 'POST' }),
   deleteLink: (id: string) =>
     api<void>(`/api/v1/artifacts/${encodeURIComponent(id)}/link`, { method: 'DELETE' }),
+}
+
+export async function fetchPublicShareMarkdown(shareToken: string): Promise<string> {
+  return apiText(`/api/v1/public/shares/${encodeURIComponent(shareToken)}/markdown`)
 }
 
 export async function fetchPublicShare(shareToken: string): Promise<Artifact | null> {

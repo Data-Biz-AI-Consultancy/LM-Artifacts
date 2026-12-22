@@ -1,3 +1,4 @@
+export { htmlToMarkdown, markdownFilename } from './markdown.js'
 export { computeExpiresAt, daysRemaining } from './retention.js'
 export type {
   ApiErrorBody,

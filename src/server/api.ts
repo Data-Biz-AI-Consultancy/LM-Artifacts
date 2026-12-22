@@ -16,6 +16,7 @@ import {
   signup,
   updateSettings,
 } from './auth.js'
+import { markdownFilename } from '@lm-artifacts/shared'
 import { badRequest } from './errors.js'
 import { readJson } from './http.js'
 import {
@@ -29,6 +30,8 @@ import {
   extendArtifact,
   getArtifact,
   getArtifactHtml,
+  getArtifactMarkdown,
+  publicShareMarkdown,
   listArtifacts,
   listArtifactVersions,
   listFolders,
@@ -234,6 +237,15 @@ api.get('/artifacts/:id/content', async (c) => {
   return c.body(html, 200, { 'Content-Type': 'text/html; charset=utf-8' })
 })
 
+api.get('/artifacts/:id/markdown', async (c) => {
+  const user = await requireRestUser(c)
+  const file = await getArtifactMarkdown(user, c.req.param('id'))
+  return c.body(file.markdown, 200, {
+    'Content-Type': 'text/markdown; charset=utf-8',
+    'Content-Disposition': `attachment; filename="${markdownFilename(file.title)}"`,
+  })
+})
+
 api.get('/artifacts/:id/versions', async (c) => {
   const user = await requireRestUser(c)
   return c.json({ versions: listArtifactVersions(user, c.req.param('id')) })
@@ -286,6 +298,14 @@ api.delete('/artifacts/:id/link', async (c) => {
 
 api.get('/public/shares/:shareToken', async (c) => {
   return c.json(await publicShareDetail(c.req.param('shareToken')))
+})
+
+api.get('/public/shares/:shareToken/markdown', async (c) => {
+  const file = await publicShareMarkdown(c.req.param('shareToken'))
+  return c.body(file.markdown, 200, {
+    'Content-Type': 'text/markdown; charset=utf-8',
+    'Content-Disposition': `attachment; filename="${markdownFilename(file.title)}"`,
+  })
 })
 
 api.get('/s/:shareToken', async (c) => {
