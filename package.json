@@ -1,0 +1,30 @@
+{
+  "name": "lm-artifacts",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Self-hosted Drive for AI-generated HTML artifacts",
+  "license": "MIT",
+  "workspaces": [
+    "src/server",
+    "src/shared",
+    "src/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-darwin-arm64": "4.71.1",
+    "@rollup/rollup-darwin-x64": "4.71.1",
+    "@rollup/rollup-linux-arm64-gnu": "4.71.1",
+    "@rollup/rollup-linux-arm64-musl": "4.71.1",
+    "@rollup/rollup-linux-x64-gnu": "4.71.1",
+    "@rollup/rollup-linux-x64-musl": "4.71.1"
+  },
+  "scripts": {
+    "dev": "node src/server/scripts/dev-all.mjs",
+    "build": "npm run build --workspace=@lm-artifacts/shared && npm run build --workspace=@lm-artifacts/server && npm run build --workspace=@lm-artifacts/web --if-present",
+    "start": "npm run start --workspace=@lm-artifacts/server",
+    "typecheck": "npm run build --workspace=@lm-artifacts/shared && npm run typecheck --workspace=@lm-artifacts/server",
+    "test": "npm run test --workspace=@lm-artifacts/server"
+  }
+}
